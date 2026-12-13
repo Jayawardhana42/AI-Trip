@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shankaja Jayawardhana</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Newsreader & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Newsreader', 'Georgia', 'serif'],
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                    },
+                    colors: {
+                        paper: '#F7F5F0',
+                        cardBg: '#FFFFFF',
+                        sand: '#EFECE6',
+                        ink: '#141414',
+                        muted: '#575550',
+                        subtleTag: '#76736C',
+                        rule: '#E5E1D8',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F7F5F0;
+            color: #141414;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .editorial-serif {
+            font-family: 'Newsreader', Georgia, serif;
+            letter-spacing: -0.02em;
+        }
+
+        .bento-card {
+            background-color: #FFFFFF;
+            border: 1.25px solid #E5E1D8;
+            border-radius: 1.125rem;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.25s ease,
+                        box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+            opacity: 0;
+            animation: cardReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .bento-card:hover,
+        .bento-card:focus-visible {
+            transform: translateY(-4px);
+            border-color: #141414;
+            box-shadow: 0 14px 32px -12px rgba(20, 20, 20, 0.14);
+            outline: none;
+        }
+
+        .bento-card .cta-arrow {
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .bento-card:hover .cta-arrow,
+        .bento-card:focus-visible .cta-arrow {
+            transform: translate(3px, -3px);
+        }
+
+        @keyframes cardReveal {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .delay-1 { animation-delay: 0.05s; }
+        .delay-2 { animation-delay: 0.12s; }
+        .delay-3 { animation-delay: 0.19s; }
+        .delay-4 { animation-delay: 0.26s; }
+        .delay-5 { animation-delay: 0.33s; }
+    </style>
+</head>
+<body class="min-h-screen bg-paper text-ink selection:bg-ink selection:text-paper flex flex-col justify-center px-5 sm:px-8 py-14 sm:py-20">
+
+    <main class="w-full max-w-[1080px] mx-auto">
+        <!-- Minimal Editorial Name Header -->
+        <header class="text-center mb-12 sm:mb-14">
+            <h1 class="editorial-serif text-4xl sm:text-5xl md:text-[3.35rem] font-normal text-ink leading-tight">
+                Shankaja Jayawardhana
+            </h1>
+            <div class="w-16 h-[1px] bg-rule mx-auto mt-6"></div>
+        </header>
+
+        <!-- Bento Grid Container -->
+        <section aria-label="Digital Channels and Publications" class="space-y-6 sm:space-y-7">
+            <!-- Top Row: 2 Equal Columns (Publications) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7">
+                <!-- 1. Medium Publication -->
+                <a
+                    href="https://medium.com/@shankajajayawardhana"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="bento-card delay-1 p-7 sm:p-8 flex flex-col justify-between min-h-[265px]">
+                    <div>
+                        <div class="flex items-center justify-between gap-4 mb-7">
+                            <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-ink text-white text-base shrink-0">
+                                <i class="fa-brands fa-medium"></i>
+                            </span>
+                            <span class="text-[11px] font-semibold uppercase tracking-[0.15em] text-subtleTag">
+                                Essays &amp; Articles
+                            </span>
+                        </div>
+
+                        <h2 class="editorial-serif text-[1.75rem] sm:text-[1.95rem] font-normal text-ink leading-snug mb-3">
+                            Medium Publication
+                        </h2>
+
+                        <p class="text-[0.9375rem] text-muted leading-relaxed">
+                            In-depth essays, analytical reflections, and structured commentary on systems, business strategy, and continuous learning.
+                        </p>
+                    </div>
+
+                    <div class="mt-8 pt-4 border-t border-rule flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.14em] text-ink">
+                        <span>Read on Medium</span>
+                        <i class="cta-arrow fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                    </div>
+                </a>
+
+                <!-- 2. Substack Notes & Letters -->
+                <a
+                    href="https://substack.com/@shankajajayawardhana"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="bento-card delay-2 p-7 sm:p-8 flex flex-col justify-between min-h-[265px]">
+                    <div>
+                        <div class="flex items-center justify-between gap-4 mb-7">
+                            <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-ink text-white text-sm shrink-0">
+                                <i class="fa-solid fa-bookmark"></i>
+                            </span>
+                            <span class="text-[11px] font-semibold uppercase tracking-[0.15em] text-subtleTag">
+                                Newsletter Dispatch
+                            </span>
+                        </div>
+
+                        <h2 class="editorial-serif text-[1.75rem] sm:text-[1.95rem] font-normal text-ink leading-snug mb-3">
+                            Substack Notes &amp; Letters
+                        </h2>
+
+                        <p class="text-[0.9375rem] text-muted leading-relaxed">
+                            Periodic dispatches, curated insights, and reader-focused letters delivered directly from Shankaja Jayawardhana&rsquo;s desk.
+                        </p>
+                    </div>
+
+                    <div class="mt-8 pt-4 border-t border-rule flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.14em] text-ink">
+                        <span>Subscribe on Substack</span>
+                        <i class="cta-arrow fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Bottom Row: 3 Equal Columns (Profiles & Workspaces) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7">
+                <!-- 3. LinkedIn -->
+                <a
+                    href="https://linkedin.com/in/shankaja-jayawardhana-026957428"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="bento-card delay-3 p-7 flex flex-col justify-between min-h-[255px]">
+                    <div>
+                        <div class="flex items-center justify-between gap-4 mb-7">
+                            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-sand text-ink text-sm shrink-0">
+                                <i class="fa-brands fa-linkedin-in"></i>
+                            </span>
+                            <span class="text-[11px] font-semibold uppercase tracking-[0.15em] text-subtleTag">
+                                Network
+                            </span>
+                        </div>
+
+                        <h2 class="editorial-serif text-[1.6rem] sm:text-[1.7rem] font-normal text-ink leading-snug mb-3">
+                            LinkedIn
+                        </h2>
+
+                        <p class="text-sm text-muted leading-relaxed">
+                            Executive profile, career history, credentials, and direct professional inquiries.
+                        </p>
+                    </div>
+
+                    <div class="mt-8 pt-4 border-t border-rule flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.14em] text-ink">
+                        <span>Open LinkedIn</span>
+                        <i class="cta-arrow fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                    </div>
+                </a>
+
+                <!-- 4. GitHub -->
+                <a
+                    href="https://github.com/Jayawardhana42"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="bento-card delay-4 p-7 flex flex-col justify-between min-h-[255px]">
+                    <div>
+                        <div class="flex items-center justify-between gap-4 mb-7">
+                            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-sand text-ink text-base shrink-0">
+                                <i class="fa-brands fa-github"></i>
+                            </span>
+                            <span class="text-[11px] font-semibold uppercase tracking-[0.15em] text-subtleTag">
+                                Code &amp; QA
+                            </span>
+                        </div>
+
+                        <h2 class="editorial-serif text-[1.6rem] sm:text-[1.7rem] font-normal text-ink leading-snug mb-3">
+                            GitHub
+                        </h2>
+
+                        <p class="text-sm text-muted leading-relaxed">
+                            Source repositories, automation scripts, technical prototypes, and analytical tools.
+                        </p>
+                    </div>
+
+                    <div class="mt-8 pt-4 border-t border-rule flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.14em] text-ink">
+                        <span>Visit GitHub</span>
+                        <i class="cta-arrow fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                    </div>
+                </a>
+
+                <!-- 5. Notion Hub -->
+                <a
+                    href="https://app.notion.com/p/Shankaja-Jayawardhana-a0f53936abad83c1a43c01bf5f538d73"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="bento-card delay-5 p-7 flex flex-col justify-between min-h-[255px]">
+                    <div>
+                        <div class="flex items-center justify-between gap-4 mb-7">
+                            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-sand text-ink text-sm shrink-0">
+                                <i class="fa-solid fa-book-open"></i>
+                            </span>
+                            <span class="text-[11px] font-semibold uppercase tracking-[0.15em] text-subtleTag">
+                                Knowledge Base
+                            </span>
+                        </div>
+
+                        <h2 class="editorial-serif text-[1.6rem] sm:text-[1.7rem] font-normal text-ink leading-snug mb-3">
+                            Notion Hub
+                        </h2>
+
+                        <p class="text-sm text-muted leading-relaxed">
+                            Public study archives, documented frameworks, and organized reference notes.
+                        </p>
+                    </div>
+
+                    <div class="mt-8 pt-4 border-t border-rule flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.14em] text-ink">
+                        <span>Open Notion</span>
+                        <i class="cta-arrow fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                    </div>
+                </a>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>
