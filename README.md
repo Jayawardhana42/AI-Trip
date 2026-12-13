@@ -1,2 +1,0 @@
-# AI-Trip
-fulli Ai
