@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHANKAJA JAYAWARDHANA | OFFICIAL ARCHIVE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serifEditorial: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sansEditorial: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        paper: '#0d0d0f',
+                        surface: '#151519',
+                        surfaceAlt: '#1c1c22',
+                        ink: '#f5f2eb',
+                        muted: '#a6a198',
+                        crimson: '#b91c1c',
+                        crimsonBright: '#dc2626',
+                        rule: 'rgba(245, 242, 235, 0.14)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0d0d0f;
+            color: #f5f2eb;
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+            overflow-x: hidden;
+        }
+        .editorial-heading {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+        }
+        .hairline-t {
+            border-top: 1px solid rgba(245, 242, 235, 0.14);
+        }
+        .hairline-b {
+            border-bottom: 1px solid rgba(245, 242, 235, 0.14);
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0d0d0f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b91c1c;
+        }
+    </style>
+</head>
+<body class="selection:bg-crimson selection:text-white antialiased">
+
+    <!-- Admin Bar (Visible Only When Logged In) -->
+    <div id="adminStatusBar" class="hidden sticky top-0 z-50 bg-ink text-paper px-4 py-2.5 border-b border-crimson flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+        <div class="flex items-center gap-2 tracking-wide uppercase">
+            <span class="inline-block w-2 h-2 rounded-full bg-crimsonBright"></span>
+            <span>EDITOR ACTIVE — LOGGED IN AS SHANKAJA</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="openEditorDrawer()" class="px-3 py-1 bg-paper text-ink uppercase tracking-wider hover:bg-crimson hover:text-white transition">
+                <i class="fa-solid fa-pen-to-square mr-1"></i> EDIT CONTENT
+            </button>
+            <button type="button" onclick="downloadUpdatedHtml()" class="px-3 py-1 bg-crimson text-white uppercase tracking-wider hover:bg-crimsonBright transition">
+                <i class="fa-solid fa-download mr-1"></i> DOWNLOAD UPDATED HTML
+            </button>
+            <button type="button" onclick="resetToDefaultData()" class="px-3 py-1 bg-black/10 text-paper border border-paper/30 uppercase tracking-wider hover:bg-black/20 transition">
+                RESET DEFAULT
+            </button>
+            <button type="button" onclick="logoutAdmin()" class="px-3 py-1 bg-paper/15 text-ink uppercase tracking-wider hover:bg-paper/25 transition">
+                LOGOUT
+            </button>
+        </div>
+    </div>
+
+    <!-- Top Editorial Header -->
+    <header class="sticky top-0 z-40 bg-paper/90 backdrop-blur-md hairline-b">
+        <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#top" class="flex flex-col">
+                <span id="headerTitle" class="editorial-heading text-2xl sm:text-3xl font-semibold tracking-wide text-ink leading-none">
+                    Shankaja Jayawardhana
+                </span>
+                <span id="headerKicker" class="text-[11px] uppercase tracking-[0.22em] text-muted mt-1">
+                    OFFICIAL WORKS &amp; PORTFOLIO ARCHIVE
+                </span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-7 text-xs uppercase tracking-[0.18em] text-muted">
+                <a href="#spotlight" class="hover:text-ink transition-colors">Spotlight</a>
+                <a href="#editions" class="hover:text-ink transition-colors">Catalogue</a>
+                <a href="#notes" class="hover:text-ink transition-colors">Reading &amp; Notes</a>
+                <a href="#about" class="hover:text-ink transition-colors">About</a>
+                <a href="#ecosystem" class="hover:text-ink transition-colors">Ecosystem</a>
+                <a href="#contact" class="px-4 py-2 border border-rule text-ink hover:border-crimsonBright hover:bg-crimson transition-all">
+                    Contact
+                </a>
+            </nav>
+
+            <button id="mobileMenuBtn" type="button" class="md:hidden text-ink text-xl p-2 focus:outline-none">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+
+        <div id="mobileMenu" class="hidden md:hidden bg-surface hairline-b px-6 py-4 space-y-3 text-xs uppercase tracking-[0.18em] text-muted">
+            <a href="#spotlight" class="block hover:text-ink py-1">Spotlight</a>
+            <a href="#editions" class="block hover:text-ink py-1">Catalogue</a>
+            <a href="#notes" class="block hover:text-ink py-1">Reading &amp; Notes</a>
+            <a href="#about" class="block hover:text-ink py-1">About</a>
+            <a href="#ecosystem" class="block hover:text-ink py-1">Ecosystem</a>
+            <a href="#contact" class="block text-ink py-1">Contact</a>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- Hero & Featured Spotlight -->
+        <section id="spotlight" class="py-16 sm:py-24 px-6 max-w-6xl mx-auto">
+            <div class="mb-12 border-b border-rule pb-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div>
+                    <p id="heroEyebrow" class="text-xs uppercase tracking-[0.24em] text-crimsonBright mb-3">
+                        MANAGEMENT • QUALITY ASSURANCE • ACCOUNTING
+                    </p>
+                    <h1 id="heroHeadline" class="editorial-heading text-5xl sm:text-7xl font-semibold text-ink leading-[1.02] tracking-tight">
+                        Featured Work &amp; Archive
+                    </h1>
+                </div>
+                <p id="heroSubcopy" class="max-w-md text-sm text-muted leading-relaxed">
+                    A curated editorial showcase of academic work, management analysis, quality assurance practice, and digital documentation from Sri Lanka.
+                </p>
+            </div>
+
+            <!-- Featured Spotlight Card -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-surface border border-rule p-8 sm:p-12">
+                <div class="lg:col-span-5">
+                    <div class="aspect-[3/4] max-w-sm mx-auto bg-surfaceAlt border border-rule p-8 flex flex-col justify-between relative overflow-hidden">
+                        <div class="flex items-center justify-between text-[10px] uppercase tracking-[0.22em] text-muted border-b border-rule pb-3">
+                            <span id="spotTag">FEATURED EDITION</span>
+                            <span id="spotYear">2026</span>
+                        </div>
+                        <div class="my-auto py-6">
+                            <p class="text-[11px] uppercase tracking-[0.2em] text-crimsonBright mb-2">
+                                SPOTLIGHT PUBLICATION
+                            </p>
+                            <h2 id="spotTitle" class="editorial-heading text-4xl sm:text-5xl font-semibold text-ink leading-tight">
+                                Business &amp; Systems Compendium
+                            </h2>
+                            <p id="spotAuthorLine" class="text-xs uppercase tracking-[0.18em] text-muted mt-4">
+                                BY SHANKAJA JAYAWARDHANA
+                            </p>
+                        </div>
+                        <div class="border-t border-rule pt-3 flex items-center justify-between text-[11px] uppercase tracking-[0.16em] text-muted">
+                            <span id="spotFormat">DIGITAL &amp; PRINT NOTES</span>
+                            <i class="fa-solid fa-book-open text-crimsonBright"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-block text-[11px] uppercase tracking-[0.22em] text-muted border-b border-crimsonBright pb-1">
+                        FEATURED OVERVIEW
+                    </div>
+                    <h3 id="spotHeading" class="editorial-heading text-3xl sm:text-5xl font-semibold text-ink leading-snug">
+                        Structured insights across management, quality assurance, and accounting.
+                    </h3>
+                    <blockquote id="spotQuote" class="editorial-heading italic text-xl sm:text-2xl text-ink/90 border-l-2 border-crimsonBright pl-5 py-1">
+                        “Clarity in structure turns complex operational ideas into repeatable, dependable work.”
+                    </blockquote>
+                    <p id="spotSummary" class="text-sm sm:text-base text-muted leading-relaxed">
+                        Explore key modules, analytical frameworks, and documentation hubs organized for quick reference, academic study, and practical execution.
+                    </p>
+                    <div class="pt-2 flex flex-wrap items-center gap-4">
+                        <a href="#editions" class="px-6 py-3.5 bg-crimson text-white text-xs uppercase tracking-[0.2em] font-semibold hover:bg-crimsonBright transition">
+                            EXPLORE CATALOGUE
+                        </a>
+                        <a id="spotSecondaryLink" href="https://app.notion.com/p/Shankaja-Jayawardhana-a0f53936abad83c1a43c01bf5f538d73" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 border border-rule text-xs uppercase tracking-[0.2em] text-ink hover:border-ink transition">
+                            OPEN NOTION HUB <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Editions / Works Grid with Filter -->
+        <section id="editions" class="py-20 px-6 max-w-6xl mx-auto hairline-t">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <p class="text-xs uppercase tracking-[0.24em] text-muted mb-2">SELECTED CATALOGUE</p>
+                    <h2 class="editorial-heading text-4xl sm:text-6xl font-semibold text-ink">
+                        Works &amp; <span class="italic font-normal text-muted">Collections</span>
+                    </h2>
+                </div>
+                <div id="categoryFilterBar" class="flex flex-wrap gap-2">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+
+            <div id="editionsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Populated dynamically -->
+            </div>
+        </section>
+
+        <!-- Reading & Curated Notes Section -->
+        <section id="notes" class="py-20 px-6 max-w-6xl mx-auto hairline-t">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+                <div>
+                    <p class="text-xs uppercase tracking-[0.24em] text-crimsonBright mb-2">CURATED INSIGHTS</p>
+                    <h2 class="editorial-heading text-4xl sm:text-6xl font-semibold text-ink">
+                        Reading &amp; <span class="italic font-normal text-muted">Study Lists</span>
+                    </h2>
+                </div>
+                <p class="text-xs uppercase tracking-[0.18em] text-muted">
+                    TOPICS &amp; REFERENCE NOTES
+                </p>
+            </div>
+
+            <div id="notesList" class="divide-y divide-rule border-t border-b border-rule">
+                <!-- Populated dynamically -->
+            </div>
+        </section>
+
+        <!-- Author / Profile Bio Section -->
+        <section id="about" class="py-20 px-6 max-w-6xl mx-auto hairline-t">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <div class="lg:col-span-4">
+                    <p class="text-xs uppercase tracking-[0.24em] text-crimsonBright mb-2">ABOUT THE AUTHOR</p>
+                    <h2 id="aboutName" class="editorial-heading text-4xl sm:text-5xl font-semibold text-ink leading-tight">
+                        Shankaja Jayawardhana
+                    </h2>
+                    <p id="aboutLocation" class="text-xs uppercase tracking-[0.18em] text-muted mt-3">
+                        KURUNEGALA / WESTERN PROVINCE, SRI LANKA
+                    </p>
+                </div>
+                <div class="lg:col-span-8 space-y-5 text-sm sm:text-base text-muted leading-relaxed">
+                    <p id="aboutParagraph1">
+                        Undergraduate student and aspiring analyst focused on management principles, software quality assurance, accounting fundamentals, and clean technical documentation.
+                    </p>
+                    <p id="aboutParagraph2">
+                        This archive brings together public profiles, code repositories, structured study notes, and direct channels for academic, project, and career outreach.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Digital Ecosystem Links -->
+        <section id="ecosystem" class="py-20 px-6 max-w-6xl mx-auto hairline-t">
+            <div class="mb-12">
+                <p class="text-xs uppercase tracking-[0.24em] text-muted mb-2">CONNECTED PLATFORMS</p>
+                <h2 class="editorial-heading text-4xl sm:text-6xl font-semibold text-ink">
+                    Digital <span class="italic font-normal text-muted">Ecosystem</span>
+                </h2>
+            </div>
+
+            <div id="ecosystemGrid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Populated dynamically -->
+            </div>
+        </section>
+
+        <!-- Direct Contact Section -->
+        <section id="contact" class="py-20 px-6 max-w-6xl mx-auto hairline-t">
+            <div class="bg-surface border border-rule p-8 sm:p-14">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                    <div class="lg:col-span-5 space-y-5">
+                        <p class="text-xs uppercase tracking-[0.24em] text-crimsonBright">DIRECT INQUIRIES</p>
+                        <h2 class="editorial-heading text-4xl sm:text-5xl font-semibold text-ink leading-tight">
+                            Get in <span class="italic font-normal text-muted">Touch</span>
+                        </h2>
+                        <p class="text-sm text-muted leading-relaxed">
+                            Send a message directly via email or WhatsApp for collaborations, project discussions, or professional opportunities.
+                        </p>
+                        <div id="directContactLinks" class="space-y-3 pt-2 text-xs">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7">
+                        <form id="directMsgForm" class="space-y-4 bg-paper border border-rule p-6 sm:p-8">
+                            <div>
+                                <label class="block text-[11px] uppercase tracking-[0.18em] text-muted mb-2">YOUR NAME / ORGANIZATION</label>
+                                <input type="text" id="msgName" required placeholder="Enter your name..." class="w-full bg-surface border border-rule text-ink px-4 py-3 text-sm focus:outline-none focus:border-crimsonBright">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] uppercase tracking-[0.18em] text-muted mb-2">MESSAGE</label>
+                                <textarea id="msgBody" rows="4" required placeholder="Write your message or inquiry..." class="w-full bg-surface border border-rule text-ink px-4 py-3 text-sm focus:outline-none focus:border-crimsonBright"></textarea>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                                <button type="button" id="whatsappBtn" class="py-3.5 px-5 border border-rule text-ink text-xs uppercase tracking-[0.18em] font-semibold hover:border-ink transition flex items-center justify-center gap-2">
+                                    <i class="fa-brands fa-whatsapp text-base"></i>
+                                    <span>SEND VIA WHATSAPP</span>
+                                </button>
+                                <button type="submit" id="emailBtn" class="py-3.5 px-5 bg-crimson text-white text-xs uppercase tracking-[0.18em] font-semibold hover:bg-crimsonBright transition flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-envelope text-base"></i>
+                                    <span>SEND VIA EMAIL</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-paper hairline-t py-10 px-6 text-center text-xs text-muted">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div id="footerCopyright">© 2026 SHANKAJA JAYAWARDHANA. ALL RIGHTS RESERVED.</div>
+            <button type="button" onclick="openLoginModal()" class="text-[11px] uppercase tracking-[0.2em] text-muted hover:text-ink transition cursor-pointer">
+                <i class="fa-solid fa-lock mr-1"></i> LOGIN / EDIT
+            </button>
+        </div>
+    </footer>
+
+    <!-- Detail Preview Modal -->
+    <div id="detailModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-surface border border-rule max-w-lg w-full p-8 relative">
+            <button type="button" onclick="closeDetailModal()" class="absolute top-4 right-4 text-muted hover:text-ink text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <p id="detailCategory" class="text-[11px] uppercase tracking-[0.22em] text-crimsonBright mb-2"></p>
+            <h3 id="detailTitle" class="editorial-heading text-3xl sm:text-4xl font-semibold text-ink mb-4"></h3>
+            <p id="detailSummary" class="text-sm text-muted leading-relaxed mb-6"></p>
+            <div id="detailNotes" class="text-xs text-ink/80 bg-paper border border-rule p-4 mb-6 leading-relaxed"></div>
+            <div class="flex items-center justify-end gap-3">
+                <button type="button" onclick="closeDetailModal()" class="px-4 py-2.5 border border-rule text-xs uppercase tracking-[0.18em] text-muted hover:text-ink transition">
+                    CLOSE
+                </button>
+                <a id="detailExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 bg-crimson text-white text-xs uppercase tracking-[0.18em] font-semibold hover:bg-crimsonBright transition">
+                    OPEN RESOURCE <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-[10px]"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-surface border border-rule max-w-md w-full p-8 relative">
+            <button type="button" onclick="closeLoginModal()" class="absolute top-4 right-4 text-muted hover:text-ink text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <p class="text-[11px] uppercase tracking-[0.22em] text-crimsonBright mb-2">AUTHOR ACCESS</p>
+            <h3 class="editorial-heading text-3xl font-semibold text-ink mb-2">Sign In to Edit</h3>
+            <p class="text-xs text-muted mb-6">Enter your account credentials to unlock live updates.</p>
+
+            <form id="loginForm" class="space-y-4">
+                <div>
+                    <label class="block text-[11px] uppercase tracking-[0.18em] text-muted mb-1">ACCOUNT</label>
+                    <input type="text" id="loginAccount" required placeholder="shankaja" class="w-full bg-paper border border-rule text-ink px-4 py-3 text-sm focus:outline-none focus:border-crimsonBright">
+                </div>
+                <div>
+                    <label class="block text-[11px] uppercase tracking-[0.18em] text-muted mb-1">PASSWORD</label>
+                    <input type="password" id="loginPassword" required placeholder="•••••" class="w-full bg-paper border border-rule text-ink px-4 py-3 text-sm focus:outline-none focus:border-crimsonBright">
+                </div>
+                <p id="loginError" class="text-xs text-red-400 hidden">Invalid account or password.</p>
+                <button type="submit" class="w-full py-3.5 bg-crimson text-white text-xs uppercase tracking-[0.2em] font-semibold hover:bg-crimsonBright transition">
+                    UNLOCK EDITOR
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Editor Modal -->
+    <div id="editorModal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm overflow-y-auto p-4 sm:p-8">
+        <div class="max-w-4xl mx-auto bg-surface border border-rule p-6 sm:p-10 my-8 relative">
+            <div class="flex items-center justify-between border-b border-rule pb-4 mb-6">
+                <div>
+                    <p class="text-[11px] uppercase tracking-[0.22em] text-crimsonBright mb-1">LIVE ARCHIVE MANAGER</p>
+                    <h3 class="editorial-heading text-3xl sm:text-4xl font-semibold text-ink">Update Content &amp; Links</h3>
+                </div>
+                <button type="button" onclick="closeEditorDrawer()" class="text-muted hover:text-ink text-2xl">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="editorForm" class="space-y-8">
+                <!-- Header & Hero -->
+                <div class="space-y-4">
+                    <h4 class="text-xs uppercase tracking-[0.2em] text-crimsonBright border-b border-rule pb-2">1. HEADER &amp; HERO</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-[11px] uppercase tracking-[0.16em] text-muted mb-1">HEADER TITLE</label>
+                            <input type="text" id="editHeaderTitle" class="w-full bg-paper border border-rule text-ink px-3 py-2 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] uppercase tracking-[0.16em] text-muted mb-1">HEADER KICKER</label>
+                            <input type="text" id="editHeaderKicker" class="w-full bg-paper border border-rule text-ink px-3 py-2 text-sm">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-[11px] uppercase tracking-[0.16em] text-muted mb-1">HERO EYEBROW</label>
+                            <input type="text" id="editHeroEyebrow" class="w-full bg-paper border border-rule text-ink px-3 py-2 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] uppercase tracking-[0.16em] text-muted mb-1">HERO HEADLINE</label>
+                            <input type="text" id="editHeroHeadline" class="w-full bg-paper border border-rule text-ink px-3 py-2 text-sm">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] uppercase tracking-[0.16em] text-muted mb-1">HERO SUBCOPY</label>
+                        <textarea id="editHeroSubcopy" rows="2" class="w-full bg-paper border border-rule text-ink px-3 py-2 text-sm"></textarea>
+                    </div>
+                </div>
+
+                <!-- Featured Spotlight -->
+                <div class="space-y-4">
+                    <h4 class="text-xs uppercase tracking-[0.2em] text-crimsonBright border-b border-rule pb-2">2. FEATURED SPOTLIGHT EDITION</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-[11px] uppercase tracking-[0.16em] text-muted mb-1">COVER TAG</label>
+                            <input type="text" id="editSpotTag" class="w-full bg-paper border border-rule text-ink px-3 py-2 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] uppercase tracking-[0.16em] text-muted mb-1">YEAR / EDITION</label>
+                            <input type="text" id="editSpotYear" class="w-full bg-paper border border-rule text-ink px-3 py-2 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] uppercase tracking-[0.16em] text-muted mb-1">FORMAT LABEL</label>
+                            <input type="text" id="editSpotFormat" class="w-full bg-paper border border-rule text-ink px-3 py-2 text-sm">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-[11px] uppercase tracking-[0.16em] text-muted mb-1">COVER TITLE</label>
+                            <input type="text" id="editSpotTitle" class="w-full bg-paper border border-rule text-ink px-3 py-2 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] uppercase tracking-[0.16em] text-muted mb-1">AUTHOR LINE</label>
+                            <input type="text" id="editSpotAuthorLine" class="w-full bg-paper border border-rule text-ink px-3 py-2 text-sm">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] uppercase tracking-[0.16em] text-muted mb-1">SPOTLIGHT HEADING</label>
+                        <input type="text" id="editSpotHeading" class="w-full bg-paper border border-rule text-ink px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] uppercase tracking-[0.16em] text-muted mb-1">FEATURED QUOTE</label>
+                        <input type="text" id="editSpotQuote" class="w-full bg-paper border border-rule text-ink px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] uppercase tracking-[0.16em] text-muted mb-1">SPOTLIGHT SUMMARY</label>
+                        <textarea id="editSpotSummary" rows="2" class="w-full bg-paper border border-rule text-ink px-3 py-2 text-sm"></textarea>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-[11px] uppercase tracking-[0.16em] text-muted mb-1">SECONDARY BUTTON LABEL</label>
+                            <input type="text" id="editSpotSecLabel" class="w-full bg-paper border border-rule text-ink px-3 py-2 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] uppercase tracking-[0.16em] text-muted mb-1">SECONDARY BUTTON LINK</label>
+                            <input type="url" id="editSpotSecUrl" class="w-full bg-paper border border-rule text-ink px-3 py-2 text-sm">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Editions / Works Cards -->
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between border-b border-rule pb-2">
+                        <h4 class="text-xs uppercase tracking-[0.2em] text-crimsonBright">3. CATALOGUE ITEMS</h4>
+                        <button type="button" onclick="addEditionRow()" class="px-3 py-1 bg-paper border border-rule text-xs uppercase tracking-wider hover:border-crimsonBright transition">
+                            <i class="fa-solid fa-plus mr-1"></i> ADD ITEM
+                        </button>
+                    </div>
+                    <div id="editionsEditorList" class="space-y-4"></div>
+                </div>
+
+                <!-- Reading & Study Notes -->
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between border-b border-rule pb-2">
+                        <h4 class="text-xs uppercase tracking-[0.2em] text-crimsonBright">4. READING &amp; STUDY LISTS</h4>
+                        <button type="button" onclick="addNoteRow()" class="px-3 py-1 bg-paper border border-rule text-xs uppercase tracking-wider hover:border-crimsonBright transition">
+                            <i class="fa-solid fa-plus mr-1"></i> ADD NOTE
+                        </button>
+                    </div>
+                    <div id="notesEditorList" class="space-y-4"></div>
+                </div>
+
+                <!-- Bio & Contact -->
+                <div class="space-y-4">
+                    <h4 class="text-xs uppercase tracking-[0.2em] text-crimsonBright border-b border-rule pb-2">5. ABOUT &amp; CONTACT DETAILS</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-[11px] uppercase tracking-[0.16em] text-muted mb-1">DISPLAY NAME</label>
+                            <input type="text" id="editAboutName" class="w-full bg-paper border border-rule text-ink px-3 py-2 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] uppercase tracking-[0.16em] text-muted mb-1">LOCATION</label>
+                            <input type="text" id="editAboutLocation" class="w-full bg-paper border border-rule text-ink px-3 py-2 text-sm">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] uppercase tracking-[0.16em] text-muted mb-1">BIO PARAGRAPH 1</label>
+                        <textarea id="editAboutP1" rows="2" class="w-full bg-paper border border-rule text-ink px-3 py-2 text-sm"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] uppercase tracking-[0.16em] text-muted mb-1">BIO PARAGRAPH 2</label>
+                        <textarea id="editAboutP2" rows="2" class="w-full bg-paper border border-rule text-ink px-3 py-2 text-sm"></textarea>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-[11px] uppercase tracking-[0.16em] text-muted mb-1">EMAIL ADDRESS</label>
+                            <input type="email" id="editEmail" class="w-full bg-paper border border-rule text-ink px-3 py-2 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] uppercase tracking-[0.16em] text-muted mb-1">WHATSAPP DIGITS</label>
+                            <input type="text" id="editWaDigits" class="w-full bg-paper border border-rule text-ink px-3 py-2 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] uppercase tracking-[0.16em] text-muted mb-1">WHATSAPP DISPLAY</label>
+                            <input type="text" id="editWaDisplay" class="w-full bg-paper border border-rule text-ink px-3 py-2 text-sm">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-[11px] uppercase tracking-[0.16em] text-muted mb-1">LINKEDIN URL</label>
+                            <input type="url" id="editLinkedinUrl" class="w-full bg-paper border border-rule text-ink px-3 py-2 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] uppercase tracking-[0.16em] text-muted mb-1">FOOTER COPYRIGHT</label>
+                            <input type="text" id="editFooterCopyright" class="w-full bg-paper border border-rule text-ink px-3 py-2 text-sm">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ecosystem Links -->
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between border-b border-rule pb-2">
+                        <h4 class="text-xs uppercase tracking-[0.2em] text-crimsonBright">6. DIGITAL ECOSYSTEM LINKS</h4>
+                        <button type="button" onclick="addEcoRow()" class="px-3 py-1 bg-paper border border-rule text-xs uppercase tracking-wider hover:border-crimsonBright transition">
+                            <i class="fa-solid fa-plus mr-1"></i> ADD LINK CARD
+                        </button>
+                    </div>
+                    <div id="ecoEditorList" class="space-y-4"></div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-rule">
+                    <span id="saveFeedback" class="text-xs text-emerald-400 hidden">Saved changes!</span>
+                    <div class="flex flex-wrap items-center gap-3 ml-auto">
+                        <button type="button" onclick="closeEditorDrawer()" class="px-5 py-3 border border-rule text-xs uppercase tracking-[0.18em] text-muted hover:text-ink transition">
+                            CANCEL
+                        </button>
+                        <button type="submit" class="px-6 py-3 bg-crimson text-white text-xs uppercase tracking-[0.18em] font-semibold hover:bg-crimsonBright transition">
+                            SAVE CHANGES
+                        </button>
+                        <button type="button" onclick="saveAndDownloadHtml()" class="px-6 py-3 bg-ink text-paper text-xs uppercase tracking-[0.18em] font-semibold hover:bg-white transition">
+                            SAVE &amp; DOWNLOAD .HTML
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_DATA_KEY = 'SJ_EDITORIAL_PORTFOLIO_V2';
+        const STORAGE_AUTH_KEY = 'SJ_EDITORIAL_ADMIN_AUTH';
+        const ADMIN_ACCOUNT = 'shankaja';
+        const ADMIN_PASS = '20117';
+
+        const DEFAULT_PORTFOLIO_DATA = {
+            pageTitle: 'SHANKAJA JAYAWARDHANA | OFFICIAL ARCHIVE',
+            header: {
+                title: 'Shankaja Jayawardhana',
+                kicker: 'OFFICIAL WORKS & PORTFOLIO ARCHIVE'
+            },
+            hero: {
+                eyebrow: 'MANAGEMENT • QUALITY ASSURANCE • ACCOUNTING',
+                headline: 'Featured Work & Archive',
+                subcopy: 'A curated editorial showcase of academic work, management analysis, quality assurance practice, and digital documentation from Sri Lanka.'
+            },
+            spotlight: {
+                tag: 'FEATURED EDITION',
+                year: '2026',
+                format: 'DIGITAL & PRINT NOTES',
+                title: 'Business & Systems Compendium',
+                authorLine: 'BY SHANKAJA JAYAWARDHANA',
+                heading: 'Structured insights across management, quality assurance, and accounting.',
+                quote: '“Clarity in structure turns complex operational ideas into repeatable, dependable work.”',
+                summary: 'Explore key modules, analytical frameworks, and documentation hubs organized for quick reference, academic study, and practical execution.',
+                secondaryLabel: 'OPEN NOTION HUB',
+                secondaryUrl: 'https://app.notion.com/p/Shankaja-Jayawardhana-a0f53936abad83c1a43c01bf5f538d73'
+            },
+            editions: [
+                {
+                    category: 'MANAGEMENT NOTES',
+                    title: 'Organizational & Managerial Frameworks',
+                    summary: 'Structured summaries covering leadership roles, decision-making, and operational planning.',
+                    detailNotes: 'Covers structured study breakdowns, managerial functions, and comparative notes prepared for coursework and quick review.',
+                    cta: 'OPEN WORKSPACE',
+                    url: 'https://app.notion.com/p/Shankaja-Jayawardhana-a0f53936abad83c1a43c01bf5f538d73'
+                },
+                {
+                    category: 'QA & AUTOMATION',
+                    title: 'Testing Scripts & Utility Repositories',
+                    summary: 'Code experiments, automation scripts, and quality assurance workflows maintained on GitHub.',
+                    detailNotes: 'Includes practical scripts, verification routines, and structured repository experiments demonstrating methodical testing habits.',
+                    cta: 'VIEW REPOSITORY',
+                    url: 'https://github.com/Jayawardhana42'
+                },
+                {
+                    category: 'PROFESSIONAL PROFILE',
+                    title: 'Career Milestones & Publications',
+                    summary: 'Academic updates, shared articles, and professional connections across LinkedIn.',
+                    detailNotes: 'Highlights academic milestones, educational resource shares, and professional network activity.',
+                    cta: 'VIEW PROFILE',
+                    url: 'https://linkedin.com/in/shankaja-jayawardhana-026957428'
+                }
+            ],
+            notes: [
+                {
+                    tag: 'STUDY ARCHIVE',
+                    title: 'Management, Sociology & Industrial Psychology Notes',
+                    excerpt: 'Organized summaries and key concept breakdowns for coursework revision and structured reference.',
+                    url: 'https://app.notion.com/p/Shankaja-Jayawardhana-a0f53936abad83c1a43c01bf5f538d73'
+                },
+                {
+                    tag: 'CODE & TOOLING',
+                    title: 'Automation & Quality Assurance Workflows',
+                    excerpt: 'Small scripts, test cases, and clean documentation practices tracked on GitHub.',
+                    url: 'https://github.com/Jayawardhana42'
+                },
+                {
+                    tag: 'NETWORK & UPDATES',
+                    title: 'Professional Highlights & Shared Resources',
+                    excerpt: 'Ongoing learning updates, milestones, and public posts on LinkedIn.',
+                    url: 'https://linkedin.com/in/shankaja-jayawardhana-026957428'
+                }
+            ],
+            about: {
+                name: 'Shankaja Jayawardhana',
+                location: 'KURUNEGALA / WESTERN PROVINCE, SRI LANKA',
+                p1: 'Undergraduate student and aspiring analyst focused on management principles, software quality assurance, accounting fundamentals, and clean technical documentation.',
+                p2: 'This archive brings together public profiles, code repositories, structured study notes, and direct channels for academic, project, and career outreach.'
+            },
+            contact: {
+                email: 'shankajabinara@gmail.com',
+                whatsappDigits: '94763578785',
+                whatsappDisplay: '+94 76 357 8785',
+                linkedinUrl: 'https://linkedin.com/in/shankaja-jayawardhana-026957428'
+            },
+            footer: {
+                copyright: '© 2026 SHANKAJA JAYAWARDHANA. ALL RIGHTS RESERVED.'
+            },
+            ecosystem: [
+                {
+                    badge: 'PROFESSIONAL NETWORK',
+                    title: 'LinkedIn Profile',
+                    description: 'Connect for business inquiries, management roles, and professional updates.',
+                    cta: 'LAUNCH PROFILE',
+                    url: 'https://linkedin.com/in/shankaja-jayawardhana-026957428',
+                    icon: 'fa-brands fa-linkedin'
+                },
+                {
+                    badge: 'CODE & REPOSITORIES',
+                    title: 'GitHub Repos',
+                    description: 'Explore Python automation scripts, QA tools, and software experiments.',
+                    cta: 'VIEW REPOSITORIES',
+                    url: 'https://github.com/Jayawardhana42',
+                    icon: 'fa-brands fa-github'
+                },
+                {
+                    badge: 'DOCUMENTATION HUB',
+                    title: 'Notion Workspace',
+                    description: 'Browse public study guides, management notes, and structured workflows.',
+                    cta: 'OPEN WORKSPACE',
+                    url: 'https://app.notion.com/p/Shankaja-Jayawardhana-a0f53936abad83c1a43c01bf5f538d73',
+                    icon: 'fa-solid fa-book-bookmark'
+                }
+            ]
+        };
+
+        let activeCategory = 'ALL';
+
+        function deepClone(obj) {
+            return JSON.parse(JSON.stringify(obj));
+        }
+
+        function loadPortfolioData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_DATA_KEY);
+                if (!raw) return deepClone(DEFAULT_PORTFOLIO_DATA);
+                const parsed = JSON.parse(raw);
+                return {
+                    ...deepClone(DEFAULT_PORTFOLIO_DATA),
+                    ...parsed,
+                    header: { ...DEFAULT_PORTFOLIO_DATA.header, ...(parsed.header || {}) },
+                    hero: { ...DEFAULT_PORTFOLIO_DATA.hero, ...(parsed.hero || {}) },
+                    spotlight: { ...DEFAULT_PORTFOLIO_DATA.spotlight, ...(parsed.spotlight || {}) },
+                    about: { ...DEFAULT_PORTFOLIO_DATA.about, ...(parsed.about || {}) },
+                    contact: { ...DEFAULT_PORTFOLIO_DATA.contact, ...(parsed.contact || {}) },
+                    footer: { ...DEFAULT_PORTFOLIO_DATA.footer, ...(parsed.footer || {}) },
+                    editions: Array.isArray(parsed.editions) ? parsed.editions : deepClone(DEFAULT_PORTFOLIO_DATA.editions),
+                    notes: Array.isArray(parsed.notes) ? parsed.notes : deepClone(DEFAULT_PORTFOLIO_DATA.notes),
+                    ecosystem: Array.isArray(parsed.ecosystem) ? parsed.ecosystem : deepClone(DEFAULT_PORTFOLIO_DATA.ecosystem)
+                };
+            } catch (e) {
+                return deepClone(DEFAULT_PORTFOLIO_DATA);
+            }
+        }
+
+        let currentData = loadPortfolioData();
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function setCategoryFilter(cat) {
+            activeCategory = cat;
+            renderEditionsSection();
+        }
+
+        function renderEditionsSection() {
+            const categories = ['ALL', ...Array.from(new Set(currentData.editions.map(e => e.category).filter(Boolean)))];
+            if (!categories.includes(activeCategory)) activeCategory = 'ALL';
+
+            const filterBar = document.getElementById('categoryFilterBar');
+            filterBar.innerHTML = categories.map(cat => {
+                const isActive = cat === activeCategory;
+                return `
+                    <button type="button" onclick="setCategoryFilter('${escapeHtml(cat)}')" class="px-3.5 py-1.5 text-[11px] uppercase tracking-[0.16em] border transition ${
+                        isActive
+                            ? 'bg-crimson border-crimson text-white font-semibold'
+                            : 'bg-surface border-rule text-muted hover:text-ink'
+                    }">
+                        ${escapeHtml(cat)}
+                    </button>
+                `;
+            }).join('');
+
+            const filtered = activeCategory === 'ALL'
+                ? currentData.editions
+                : currentData.editions.filter(e => e.category === activeCategory);
+
+            const editionsGrid = document.getElementById('editionsGrid');
+            editionsGrid.innerHTML = filtered.map((ed, idx) => {
+                const realIdx = currentData.editions.indexOf(ed);
+                return `
+                    <article class="bg-surface border border-rule p-7 flex flex-col justify-between hover:border-ink/40 transition-colors">
+                        <div>
+                            <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-muted border-b border-rule pb-3 mb-5">
+                                <span>${escapeHtml(ed.category)}</span>
+                                <span class="editorial-heading italic text-sm text-crimsonBright">0${idx + 1}</span>
+                            </div>
+                            <h3 class="editorial-heading text-3xl font-semibold text-ink leading-snug mb-3">
+                                ${escapeHtml(ed.title)}
+                            </h3>
+                            <p class="text-sm text-muted leading-relaxed">
+                                ${escapeHtml(ed.summary)}
+                            </p>
+                        </div>
+                        <div class="mt-8 pt-4 border-t border-rule flex items-center justify-between gap-3">
+                            <button type="button" onclick="openDetailModal(${realIdx})" class="text-[11px] uppercase tracking-[0.18em] text-muted hover:text-ink transition cursor-pointer">
+                                DETAILS
+                            </button>
+                            <a href="${escapeHtml(ed.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-ink hover:text-crimsonBright transition">
+                                <span>${escapeHtml(ed.cta || 'EXPLORE')}</span>
+                                <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                            </a>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function openDetailModal(index) {
+            const ed = currentData.editions[index];
+            if (!ed) return;
+            document.getElementById('detailCategory').textContent = ed.category || 'ARCHIVE ITEM';
+            document.getElementById('detailTitle').textContent = ed.title || '';
+            document.getElementById('detailSummary').textContent = ed.summary || '';
+            document.getElementById('detailNotes').textContent = ed.detailNotes || ed.summary || '';
+            const link = document.getElementById('detailExternalLink');
+            link.href = ed.url || '#';
+            document.getElementById('detailModal').classList.remove('hidden');
+        }
+
+        function closeDetailModal() {
+            document.getElementById('detailModal').classList.add('hidden');
+        }
+
+        function renderPortfolio() {
+            document.title = currentData.pageTitle || `${currentData.header.title} | OFFICIAL ARCHIVE`;
+
+            document.getElementById('headerTitle').textContent = currentData.header.title;
+            document.getElementById('headerKicker').textContent = currentData.header.kicker;
+
+            document.getElementById('heroEyebrow').textContent = currentData.hero.eyebrow;
+            document.getElementById('heroHeadline').textContent = currentData.hero.headline;
+            document.getElementById('heroSubcopy').textContent = currentData.hero.subcopy;
+
+            document.getElementById('spotTag').textContent = currentData.spotlight.tag;
+            document.getElementById('spotYear').textContent = currentData.spotlight.year;
+            document.getElementById('spotFormat').textContent = currentData.spotlight.format;
+            document.getElementById('spotTitle').textContent = currentData.spotlight.title;
+            document.getElementById('spotAuthorLine').textContent = currentData.spotlight.authorLine;
+            document.getElementById('spotHeading').textContent = currentData.spotlight.heading;
+            document.getElementById('spotQuote').textContent = currentData.spotlight.quote;
+            document.getElementById('spotSummary').textContent = currentData.spotlight.summary;
+
+            const secLink = document.getElementById('spotSecondaryLink');
+            secLink.href = currentData.spotlight.secondaryUrl || '#editions';
+            secLink.innerHTML = `${escapeHtml(currentData.spotlight.secondaryLabel || 'OPEN LINK')} <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-[10px]"></i>`;
+
+            renderEditionsSection();
+
+            const notesList = document.getElementById('notesList');
+            notesList.innerHTML = currentData.notes.map(note => `
+                <div class="py-7 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="space-y-1.5 max-w-3xl">
+                        <span class="text-[10px] uppercase tracking-[0.22em] text-crimsonBright block">${escapeHtml(note.tag)}</span>
+                        <h3 class="editorial-heading text-2xl sm:text-3xl font-semibold text-ink">${escapeHtml(note.title)}</h3>
+                        <p class="text-sm text-muted leading-relaxed">${escapeHtml(note.excerpt)}</p>
+                    </div>
+                    <div class="shrink-0">
+                        <a href="${escapeHtml(note.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 border border-rule text-xs uppercase tracking-[0.18em] text-ink hover:border-crimsonBright hover:text-crimsonBright transition">
+                            <span>READ MORE</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('aboutName').textContent = currentData.about.name;
+            document.getElementById('aboutLocation').textContent = currentData.about.location;
+            document.getElementById('aboutParagraph1').textContent = currentData.about.p1;
+            document.getElementById('aboutParagraph2').textContent = currentData.about.p2;
+
+            const ecoGrid = document.getElementById('ecosystemGrid');
+            ecoGrid.innerHTML = currentData.ecosystem.map(item => `
+                <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="bg-surface border border-rule p-7 flex flex-col justify-between hover:border-crimsonBright transition-colors group">
+                    <div>
+                        <div class="flex items-center justify-between text-muted mb-5">
+                            <span class="text-[11px] uppercase tracking-[0.2em]">${escapeHtml(item.badge)}</span>
+                            <i class="${escapeHtml(item.icon || 'fa-solid fa-link')} text-lg text-ink group-hover:text-crimsonBright transition-colors"></i>
+                        </div>
+                        <h3 class="editorial-heading text-3xl font-semibold text-ink mb-2">${escapeHtml(item.title)}</h3>
+                        <p class="text-sm text-muted leading-relaxed">${escapeHtml(item.description)}</p>
+                    </div>
+                    <div class="mt-8 pt-4 border-t border-rule flex items-center justify-between text-xs uppercase tracking-[0.18em] text-ink group-hover:text-crimsonBright transition-colors">
+                        <span>${escapeHtml(item.cta || 'OPEN LINK')}</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+                    </div>
+                </a>
+            `).join('');
+
+            const cleanWa = (currentData.contact.whatsappDigits || '').replace(/\D/g, '');
+            const contactLinks = document.getElementById('directContactLinks');
+            contactLinks.innerHTML = `
+                <a href="mailto:${escapeHtml(currentData.contact.email)}" class="block text-ink hover:text-crimsonBright transition">
+                    <i class="fa-solid fa-envelope mr-2 text-crimsonBright"></i>${escapeHtml(currentData.contact.email)}
+                </a>
+                <a href="https://wa.me/${escapeHtml(cleanWa)}" target="_blank" rel="noopener noreferrer" class="block text-ink hover:text-crimsonBright transition">
+                    <i class="fa-brands fa-whatsapp mr-2 text-crimsonBright"></i>${escapeHtml(currentData.contact.whatsappDisplay || currentData.contact.whatsappDigits)}
+                </a>
+                <a href="${escapeHtml(currentData.contact.linkedinUrl)}" target="_blank" rel="noopener noreferrer" class="block text-ink hover:text-crimsonBright transition">
+                    <i class="fa-brands fa-linkedin mr-2 text-crimsonBright"></i>LinkedIn Profile
+                </a>
+            `;
+
+            document.getElementById('footerCopyright').textContent = currentData.footer.copyright;
+        }
+
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+
+        document.getElementById('directMsgForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('msgName').value;
+            const body = document.getElementById('msgBody').value;
+            const email = currentData.contact.email || 'shankajabinara@gmail.com';
+            window.location.href = `mailto:${encodeURIComponent(email)}?subject=Inquiry from ${encodeURIComponent(name)}&body=${encodeURIComponent(`Name: ${name}\n\nMessage:\n${body}`)}`;
+        });
+
+        document.getElementById('whatsappBtn').addEventListener('click', () => {
+            const name = document.getElementById('msgName').value || 'Anonymous';
+            const body = document.getElementById('msgBody').value || 'Hello Shankaja, I am reaching out from your portfolio.';
+            const cleanWa = (currentData.contact.whatsappDigits || '94763578785').replace(/\D/g, '');
+            const text = `Name: ${name}\n\nMessage:\n${body}`;
+            window.open(`https://wa.me/${cleanWa}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+        });
+
+        // Auth & Editor
+        function isAdminLoggedIn() {
+            return sessionStorage.getItem(STORAGE_AUTH_KEY) === 'true';
+        }
+
+        function updateAdminUi() {
+            document.getElementById('adminStatusBar').classList.toggle('hidden', !isAdminLoggedIn());
+        }
+
+        function openLoginModal() {
+            if (isAdminLoggedIn()) {
+                openEditorDrawer();
+                return;
+            }
+            document.getElementById('loginError').classList.add('hidden');
+            document.getElementById('loginForm').reset();
+            document.getElementById('loginModal').classList.remove('hidden');
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.add('hidden');
+        }
+
+        function logoutAdmin() {
+            sessionStorage.removeItem(STORAGE_AUTH_KEY);
+            closeEditorDrawer();
+            updateAdminUi();
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const acc = document.getElementById('loginAccount').value.trim();
+            const pwd = document.getElementById('loginPassword').value.trim();
+            if (acc === ADMIN_ACCOUNT && pwd === ADMIN_PASS) {
+                sessionStorage.setItem(STORAGE_AUTH_KEY, 'true');
+                closeLoginModal();
+                updateAdminUi();
+                openEditorDrawer();
+            } else {
+                document.getElementById('loginError').classList.remove('hidden');
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'e') {
+                e.preventDefault();
+                openLoginModal();
+            }
+        });
+
+        function renderEditionRows(items) {
+            const container = document.getElementById('editionsEditorList');
+            container.innerHTML = items.map((ed, idx) => `
+                <div class="bg-paper border border-rule p-4 space-y-3 edition-row">
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="uppercase tracking-widest text-crimsonBright font-semibold">ITEM #${idx + 1}</span>
+                        <button type="button" onclick="removeEditionRow(${idx})" class="text-red-400 hover:text-red-300 uppercase text-[11px]">
+                            <i class="fa-solid fa-trash mr-1"></i> REMOVE
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-[10px] uppercase tracking-wider text-muted mb-1">CATEGORY</label>
+                            <input type="text" data-field="category" value="${escapeHtml(ed.category)}" class="w-full bg-surface border border-rule text-ink px-3 py-2 text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] uppercase tracking-wider text-muted mb-1">TITLE</label>
+                            <input type="text" data-field="title" value="${escapeHtml(ed.title)}" class="w-full bg-surface border border-rule text-ink px-3 py-2 text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] uppercase tracking-wider text-muted mb-1">LINK LABEL</label>
+                            <input type="text" data-field="cta" value="${escapeHtml(ed.cta || 'EXPLORE')}" class="w-full bg-surface border border-rule text-ink px-3 py-2 text-xs">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-wider text-muted mb-1">URL</label>
+                        <input type="url" data-field="url" value="${escapeHtml(ed.url)}" class="w-full bg-surface border border-rule text-ink px-3 py-2 text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-wider text-muted mb-1">SUMMARY</label>
+                        <input type="text" data-field="summary" value="${escapeHtml(ed.summary)}" class="w-full bg-surface border border-rule text-ink px-3 py-2 text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-wider text-muted mb-1">MODAL DETAIL NOTES</label>
+                        <input type="text" data-field="detailNotes" value="${escapeHtml(ed.detailNotes || '')}" class="w-full bg-surface border border-rule text-ink px-3 py-2 text-xs">
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function collectEditionRows() {
+            return Array.from(document.querySelectorAll('#editionsEditorList .edition-row')).map(row => {
+                const g = (f) => row.querySelector(`[data-field="${f}"]`)?.value ?? '';
+                return {
+                    category: g('category').trim(),
+                    title: g('title').trim(),
+                    cta: g('cta').trim() || 'EXPLORE',
+                    url: g('url').trim(),
+                    summary: g('summary').trim(),
+                    detailNotes: g('detailNotes').trim()
+                };
+            });
+        }
+
+        function addEditionRow() {
+            const rows = collectEditionRows();
+            rows.push({
+                category: 'NEW SECTION',
+                title: 'New Work Title',
+                cta: 'OPEN LINK',
+                url: 'https://',
+                summary: 'Description of this work or edition.',
+                detailNotes: 'Additional notes shown in the details modal.'
+            });
+            renderEditionRows(rows);
+        }
+
+        function removeEditionRow(idx) {
+            const rows = collectEditionRows();
+            rows.splice(idx, 1);
+            renderEditionRows(rows);
+        }
+
+        function renderNoteRows(items) {
+            const container = document.getElementById('notesEditorList');
+            container.innerHTML = items.map((note, idx) => `
+                <div class="bg-paper border border-rule p-4 space-y-3 note-row">
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="uppercase tracking-widest text-crimsonBright font-semibold">NOTE #${idx + 1}</span>
+                        <button type="button" onclick="removeNoteRow(${idx})" class="text-red-400 hover:text-red-300 uppercase text-[11px]">
+                            <i class="fa-solid fa-trash mr-1"></i> REMOVE
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[10px] uppercase tracking-wider text-muted mb-1">TAG</label>
+                            <input type="text" data-field="tag" value="${escapeHtml(note.tag)}" class="w-full bg-surface border border-rule text-ink px-3 py-2 text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] uppercase tracking-wider text-muted mb-1">TITLE</label>
+                            <input type="text" data-field="title" value="${escapeHtml(note.title)}" class="w-full bg-surface border border-rule text-ink px-3 py-2 text-xs">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-wider text-muted mb-1">URL</label>
+                        <input type="url" data-field="url" value="${escapeHtml(note.url)}" class="w-full bg-surface border border-rule text-ink px-3 py-2 text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-wider text-muted mb-1">EXCERPT</label>
+                        <input type="text" data-field="excerpt" value="${escapeHtml(note.excerpt)}" class="w-full bg-surface border border-rule text-ink px-3 py-2 text-xs">
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function collectNoteRows() {
+            return Array.from(document.querySelectorAll('#notesEditorList .note-row')).map(row => {
+                const g = (f) => row.querySelector(`[data-field="${f}"]`)?.value ?? '';
+                return {
+                    tag: g('tag').trim(),
+                    title: g('title').trim(),
+                    url: g('url').trim(),
+                    excerpt: g('excerpt').trim()
+                };
+            });
+        }
+
+        function addNoteRow() {
+            const rows = collectNoteRows();
+            rows.push({
+                tag: 'READING NOTE',
+                title: 'New Curated Note',
+                url: 'https://',
+                excerpt: 'Short summary of this study note or list.'
+            });
+            renderNoteRows(rows);
+        }
+
+        function removeNoteRow(idx) {
+            const rows = collectNoteRows();
+            rows.splice(idx, 1);
+            renderNoteRows(rows);
+        }
+
+        function renderEcoRows(items) {
+            const container = document.getElementById('ecoEditorList');
+            container.innerHTML = items.map((item, idx) => `
+                <div class="bg-paper border border-rule p-4 space-y-3 eco-row">
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="uppercase tracking-widest text-crimsonBright font-semibold">LINK CARD #${idx + 1}</span>
+                        <button type="button" onclick="removeEcoRow(${idx})" class="text-red-400 hover:text-red-300 uppercase text-[11px]">
+                            <i class="fa-solid fa-trash mr-1"></i> REMOVE
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-[10px] uppercase tracking-wider text-muted mb-1">BADGE</label>
+                            <input type="text" data-field="badge" value="${escapeHtml(item.badge)}" class="w-full bg-surface border border-rule text-ink px-3 py-2 text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] uppercase tracking-wider text-muted mb-1">TITLE</label>
+                            <input type="text" data-field="title" value="${escapeHtml(item.title)}" class="w-full bg-surface border border-rule text-ink px-3 py-2 text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] uppercase tracking-wider text-muted mb-1">CTA LABEL</label>
+                            <input type="text" data-field="cta" value="${escapeHtml(item.cta || 'OPEN LINK')}" class="w-full bg-surface border border-rule text-ink px-3 py-2 text-xs">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-[10px] uppercase tracking-wider text-muted mb-1">URL</label>
+                            <input type="url" data-field="url" value="${escapeHtml(item.url)}" class="w-full bg-surface border border-rule text-ink px-3 py-2 text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] uppercase tracking-wider text-muted mb-1">FA ICON CLASS</label>
+                            <input type="text" data-field="icon" value="${escapeHtml(item.icon || 'fa-solid fa-link')}" class="w-full bg-surface border border-rule text-ink px-3 py-2 text-xs">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] uppercase tracking-wider text-muted mb-1">DESCRIPTION</label>
+                        <input type="text" data-field="description" value="${escapeHtml(item.description)}" class="w-full bg-surface border border-rule text-ink px-3 py-2 text-xs">
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function collectEcoRows() {
+            return Array.from(document.querySelectorAll('#ecoEditorList .eco-row')).map(row => {
+                const g = (f) => row.querySelector(`[data-field="${f}"]`)?.value ?? '';
+                return {
+                    badge: g('badge').trim(),
+                    title: g('title').trim(),
+                    cta: g('cta').trim() || 'OPEN LINK',
+                    url: g('url').trim(),
+                    icon: g('icon').trim() || 'fa-solid fa-link',
+                    description: g('description').trim()
+                };
+            });
+        }
+
+        function addEcoRow() {
+            const rows = collectEcoRows();
+            rows.push({
+                badge: 'PLATFORM',
+                title: 'New Platform',
+                cta: 'OPEN LINK',
+                url: 'https://',
+                icon: 'fa-solid fa-globe',
+                description: 'Add platform summary.'
+            });
+            renderEcoRows(rows);
+        }
+
+        function removeEcoRow(idx) {
+            const rows = collectEcoRows();
+            rows.splice(idx, 1);
+            renderEcoRows(rows);
+        }
+
+        function openEditorDrawer() {
+            if (!isAdminLoggedIn()) {
+                openLoginModal();
+                return;
+            }
+            document.getElementById('editHeaderTitle').value = currentData.header.title;
+            document.getElementById('editHeaderKicker').value = currentData.header.kicker;
+            document.getElementById('editHeroEyebrow').value = currentData.hero.eyebrow;
+            document.getElementById('editHeroHeadline').value = currentData.hero.headline;
+            document.getElementById('editHeroSubcopy').value = currentData.hero.subcopy;
+
+            document.getElementById('editSpotTag').value = currentData.spotlight.tag;
+            document.getElementById('editSpotYear').value = currentData.spotlight.year;
+            document.getElementById('editSpotFormat').value = currentData.spotlight.format;
+            document.getElementById('editSpotTitle').value = currentData.spotlight.title;
+            document.getElementById('editSpotAuthorLine').value = currentData.spotlight.authorLine;
+            document.getElementById('editSpotHeading').value = currentData.spotlight.heading;
+            document.getElementById('editSpotQuote').value = currentData.spotlight.quote;
+            document.getElementById('editSpotSummary').value = currentData.spotlight.summary;
+            document.getElementById('editSpotSecLabel').value = currentData.spotlight.secondaryLabel;
+            document.getElementById('editSpotSecUrl').value = currentData.spotlight.secondaryUrl;
+
+            document.getElementById('editAboutName').value = currentData.about.name;
+            document.getElementById('editAboutLocation').value = currentData.about.location;
+            document.getElementById('editAboutP1').value = currentData.about.p1;
+            document.getElementById('editAboutP2').value = currentData.about.p2;
+
+            document.getElementById('editEmail').value = currentData.contact.email;
+            document.getElementById('editWaDigits').value = currentData.contact.whatsappDigits;
+            document.getElementById('editWaDisplay').value = currentData.contact.whatsappDisplay;
+            document.getElementById('editLinkedinUrl').value = currentData.contact.linkedinUrl;
+            document.getElementById('editFooterCopyright').value = currentData.footer.copyright;
+
+            renderEditionRows(currentData.editions);
+            renderNoteRows(currentData.notes);
+            renderEcoRows(currentData.ecosystem);
+            document.getElementById('saveFeedback').classList.add('hidden');
+            document.getElementById('editorModal').classList.remove('hidden');
+        }
+
+        function closeEditorDrawer() {
+            document.getElementById('editorModal').classList.add('hidden');
+        }
+
+        function applyEditorFormToData() {
+            const headerTitle = document.getElementById('editHeaderTitle').value.trim() || 'Shankaja Jayawardhana';
+            currentData = {
+                ...currentData,
+                pageTitle: `${headerTitle.toUpperCase()} | OFFICIAL ARCHIVE`,
+                header: {
+                    title: headerTitle,
+                    kicker: document.getElementById('editHeaderKicker').value.trim()
+                },
+                hero: {
+                    eyebrow: document.getElementById('editHeroEyebrow').value.trim(),
+                    headline: document.getElementById('editHeroHeadline').value.trim(),
+                    subcopy: document.getElementById('editHeroSubcopy').value.trim()
+                },
+                spotlight: {
+                    tag: document.getElementById('editSpotTag').value.trim(),
+                    year: document.getElementById('editSpotYear').value.trim(),
+                    format: document.getElementById('editSpotFormat').value.trim(),
+                    title: document.getElementById('editSpotTitle').value.trim(),
+                    authorLine: document.getElementById('editSpotAuthorLine').value.trim(),
+                    heading: document.getElementById('editSpotHeading').value.trim(),
+                    quote: document.getElementById('editSpotQuote').value.trim(),
+                    summary: document.getElementById('editSpotSummary').value.trim(),
+                    secondaryLabel: document.getElementById('editSpotSecLabel').value.trim(),
+                    secondaryUrl: document.getElementById('editSpotSecUrl').value.trim()
+                },
+                editions: collectEditionRows(),
+                notes: collectNoteRows(),
+                about: {
+                    name: document.getElementById('editAboutName').value.trim(),
+                    location: document.getElementById('editAboutLocation').value.trim(),
+                    p1: document.getElementById('editAboutP1').value.trim(),
+                    p2: document.getElementById('editAboutP2').value.trim()
+                },
+                contact: {
+                    email: document.getElementById('editEmail').value.trim(),
+                    whatsappDigits: document.getElementById('editWaDigits').value.trim(),
+                    whatsappDisplay: document.getElementById('editWaDisplay').value.trim(),
+                    linkedinUrl: document.getElementById('editLinkedinUrl').value.trim()
+                },
+                footer: {
+                    copyright: document.getElementById('editFooterCopyright').value.trim()
+                },
+                ecosystem: collectEcoRows()
+            };
+
+            localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify(currentData));
+            renderPortfolio();
+            document.getElementById('saveFeedback').classList.remove('hidden');
+        }
+
+        document.getElementById('editorForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            applyEditorFormToData();
+        });
+
+        function saveAndDownloadHtml() {
+            if (!isAdminLoggedIn()) {
+                openLoginModal();
+                return;
+            }
+            applyEditorFormToData();
+            downloadUpdatedHtml();
+        }
+
+        function downloadUpdatedHtml() {
+            if (!isAdminLoggedIn()) {
+                openLoginModal();
+                return;
+            }
+            const serializedJson = JSON.stringify(currentData).replace(/</g, '\\u003c');
+            let htmlSource = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            const pattern = /const DEFAULT_PORTFOLIO_DATA = \{[\s\S]*?\n        \};/;
+            if (pattern.test(htmlSource)) {
+                htmlSource = htmlSource.replace(pattern, `const DEFAULT_PORTFOLIO_DATA = ${serializedJson};`);
+            }
+            const blob = new Blob([htmlSource], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'index.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function resetToDefaultData() {
+            if (!isAdminLoggedIn()) return;
+            localStorage.removeItem(STORAGE_DATA_KEY);
+            currentData = deepClone(DEFAULT_PORTFOLIO_DATA);
+            activeCategory = 'ALL';
+            renderPortfolio();
+            if (!document.getElementById('editorModal').classList.contains('hidden')) {
+                openEditorDrawer();
+            }
+        }
+
+        renderPortfolio();
+        updateAdminUi();
+    </script>
+</body>
+</html>
