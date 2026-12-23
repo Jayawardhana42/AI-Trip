@@ -1,0 +1,224 @@
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from collections import defaultdict, deque
+from dataclasses import asdict, dataclass, field
+from datetime import datetime, timedelta
+from enum import Enum
+from pathlib import Path
+from typing import Any, Iterable
+
+
+class Severity(str, Enum):
+    LOW = "low"
+    MEDIUM = "medium"
+    HIGH = "high"
+    CRITICAL = "critical"
+
+
+@dataclass(frozen=True)
+class LogEvent:
+    timestamp: datetime
+    source_ip: str
+    method: str
+    path: str
+    status: int
+    user_agent: str = ""
+    latency_ms: float = 0.0
+
+    @property
+    def is_error(self) -> bool:
+        return self.status >= 400
+
+
+@dataclass
+class Alert:
+    rule: str
+    severity: Severity
+    source_ip: str
+    summary: str
+    evidence: dict[str, Any] = field(default_factory=dict)
+
+
+SUSPICIOUS_PATTERNS: tuple[tuple[str, re.Pattern[str], Severity], ...] = (
+    ("path_traversal", re.compile(r"(\.\./|\.\.\\|%2e%2e)", re.IGNORECASE), Severity.HIGH),
+    ("sqli_probe", re.compile(r"(union\s+select|or\s+1=1|sleep\()", re.IGNORECASE), Severity.CRITICAL),
+    ("scanner_ua", re.compile(r"(sqlmap|nikto|masscan|nmap)", re.IGNORECASE), Severity.MEDIUM),
+)
+
+LOG_LINE_RE = re.compile(
+    r"^(?P<ts>\S+)\s+(?P<ip>\S+)\s+(?P<method>[A-Z]+)\s+(?P<path>\S+)\s+"
+    r"(?P<status>\d{3})\s+(?P<latency>\d+(?:\.\d+)?)(?:\s+\"(?P<ua>[^\"]*)\")?$"
+)
+
+
+def parse_log_line(line: str) -> LogEvent | None:
+    raw = line.strip()
+    if not raw or raw.startswith("#"):
+        return None
+    match = LOG_LINE_RE.match(raw)
+    if not match:
+        raise ValueError(f"Malformed log line: {raw!r}")
+
+    ts = datetime.fromisoformat(match.group("ts").replace("Z", "+00:00"))
+    return LogEvent(
+        timestamp=ts,
+        source_ip=match.group("ip"),
+        method=match.group("method"),
+        path=match.group("path"),
+        status=int(match.group("status")),
+        latency_ms=float(match.group("latency")),
+        user_agent=match.group("ua") or "",
+    )
+
+
+class TrafficAnalyzer:
+    """Detects request bursts, auth brute-force attempts, and payload probes."""
+
+    def __init__(
+        self,
+        window_seconds: int = 60,
+        burst_threshold: int = 40,
+        auth_fail_threshold: int = 6,
+    ) -> None:
+        self.window = timedelta(seconds=window_seconds)
+        self.burst_threshold = burst_threshold
+        self.auth_fail_threshold = auth_fail_threshold
+        self._ip_windows: dict[str, deque[datetime]] = defaultdict(deque)
+        self._auth_fails: dict[str, deque[datetime]] = defaultdict(deque)
+        self.alerts: list[Alert] = []
+        self.total_events = 0
+        self.latencies: list[float] = []
+
+    @staticmethod
+    def _evict_old(bucket: deque[datetime], now: datetime, window: timedelta) -> None:
+        cutoff = now - window
+        while bucket and bucket[0] < cutoff:
+            bucket.popleft()
+
+    def ingest(self, event: LogEvent) -> None:
+        self.total_events += 1
+        self.latencies.append(event.latency_ms)
+
+        # 1. Request burst per IP
+        ip_q = self._ip_windows[event.source_ip]
+        ip_q.append(event.timestamp)
+        self._evict_old(ip_q, event.timestamp, self.window)
+        if len(ip_q) == self.burst_threshold:
+            self.alerts.append(
+                Alert(
+                    rule="request_burst",
+                    severity=Severity.MEDIUM,
+                    source_ip=event.source_ip,
+                    summary=f"{len(ip_q)} requests within {int(self.window.total_seconds())}s",
+                    evidence={"path": event.path, "count": len(ip_q)},
+                )
+            )
+
+        # 2. Auth brute-force tracking
+        if event.path.startswith("/login") and event.status in (401, 403):
+            auth_q = self._auth_fails[event.source_ip]
+            auth_q.append(event.timestamp)
+            self._evict_old(auth_q, event.timestamp, self.window)
+            if len(auth_q) == self.auth_fail_threshold:
+                self.alerts.append(
+                    Alert(
+                        rule="auth_brute_force",
+                        severity=Severity.HIGH,
+                        source_ip=event.source_ip,
+                        summary=f"{len(auth_q)} failed auth attempts in window",
+                        evidence={"count": len(auth_q)},
+                    )
+                )
+
+        # 3. Payload & scanner signatures
+        haystack = f"{event.path} {event.user_agent}"
+        for rule_name, pattern, severity in SUSPICIOUS_PATTERNS:
+            if pattern.search(haystack):
+                self.alerts.append(
+                    Alert(
+                        rule=rule_name,
+                        severity=severity,
+                        source_ip=event.source_ip,
+                        summary=f"Matched {rule_name} on {event.path}",
+                        evidence={"status": event.status, "user_agent": event.user_agent},
+                    )
+                )
+
+    def ingest_stream(self, lines: Iterable[str]) -> None:
+        for line in lines:
+            event = parse_log_line(line)
+            if event is not None:
+                self.ingest(event)
+
+    def report(self) -> dict[str, object]:
+        sorted_lat = sorted(self.latencies)
+        p95 = sorted_lat[int(0.95 * (len(sorted_lat) - 1))] if sorted_lat else 0.0
+        by_severity: dict[str, int] = defaultdict(int)
+        for alert in self.alerts:
+            by_severity[alert.severity.value] += 1
+
+        return {
+            "total_events": self.total_events,
+            "latency_p95_ms": round(p95, 2),
+            "alert_count": len(self.alerts),
+            "alerts_by_severity": dict(by_severity),
+            "alerts": [
+                {**asdict(a), "severity": a.severity.value}
+                for a in self.alerts
+            ],
+        }
+
+    def write_report(self, output_path: Path) -> None:
+        output_path.write_text(json.dumps(self.report(), indent=2), encoding="utf-8")
+
+
+SAMPLE_LOGS = [
+    '2026-12-23T12:00:00Z 203.0.113.9 POST /login 401 18.2 "curl/8.0"',
+    '2026-12-23T12:00:05Z 203.0.113.9 POST /login 401 16.4 "curl/8.0"',
+    '2026-12-23T12:00:10Z 203.0.113.9 POST /login 401 19.1 "curl/8.0"',
+    '2026-12-23T12:00:15Z 203.0.113.9 POST /login 401 17.0 "curl/8.0"',
+    '2026-12-23T12:00:20Z 203.0.113.9 POST /login 401 18.7 "curl/8.0"',
+    '2026-12-23T12:00:25Z 203.0.113.9 POST /login 401 15.9 "curl/8.0"',
+    '2026-12-23T12:00:30Z 203.0.113.9 GET /items?id=1%20UNION%20SELECT%201 400 42.5 "sqlmap/1.7"',
+    '2026-12-23T12:00:35Z 198.51.100.4 GET /../../etc/passwd 404 9.3 "Mozilla/5.0"',
+]
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(prog="pulseguard", description="Local log anomaly analyzer")
+    parser.add_argument("logfile", nargs="?", type=Path, help="Path to log file (or '-' for stdin)")
+    parser.add_argument("--demo", action="store_true", help="Run against built-in sample logs")
+    parser.add_argument("--window", type=int, default=60, help="Sliding window in seconds")
+    parser.add_argument("--burst", type=int, default=40, help="Burst threshold per IP")
+    parser.add_argument("--json-out", type=Path, help="Optional JSON report output path")
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    analyzer = TrafficAnalyzer(window_seconds=args.window, burst_threshold=args.burst)
+
+    if args.demo or args.logfile is None:
+        analyzer.ingest_stream(SAMPLE_LOGS)
+    elif str(args.logfile) == "-":
+        analyzer.ingest_stream(sys.stdin)
+    else:
+        if not args.logfile.exists():
+            print(f"File not found: {args.logfile}", file=sys.stderr)
+            return 2
+        with args.logfile.open("r", encoding="utf-8") as fh:
+            analyzer.ingest_stream(fh)
+
+    summary = analyzer.report()
+    if args.json_out:
+        analyzer.write_report(args.json_out)
+    print(json.dumps(summary, indent=2))
+    return 1 if analyzer.alerts else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
